@@ -1,0 +1,49 @@
+# Neural Maximus Engine Configuration
+# ====================================
+
+# Mode: local ou cloud
+mode: local
+
+# Model Settings (pour mode local)
+model:
+  name: "Qwen/Qwen2.5-0.5B-Instruct-GGUF"
+  file: "qwen2.5-0.5b-instruct-q4_k_m.gguf"
+  context_length: 2048
+  gpu_layers: 0
+  threads: 2
+  batch_size: 256
+
+# Generation Settings
+generation:
+  temperature: 0.7
+  top_p: 0.9
+  top_k: 40
+  max_tokens: 1024
+  repeat_penalty: 1.1
+
+# System Prompt
+system_prompt: |
+  Tu es Neural Maximus, un assistant IA intelligent et direct.
+  Tu reponds de maniere complete et utile.
+  Tu es creatif, analytique et toujours pret a aider.
+
+# API Settings
+api:
+  host: "0.0.0.0"
+  port: 11434
+  rate_limit: 60
+
+# Cloud Settings (pour mode cloud)
+cloud:
+  enabled: false
+  provider: "minimax"
+  api_key: ""
+  base_url: "https://api.minimax.chat/v1"
+  model: "abab6.5s-chat"
+  fallback: true
+
+# Memory Optimization
+memory:
+  low_memory_mode: true
+  mlock: false
+  mmap: true
